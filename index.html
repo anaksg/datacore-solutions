@@ -1,0 +1,1301 @@
+ <!doctype html>
+<html lang="es">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DataCore Solutions - Centro de Datos Empresarial</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            overflow-x: hidden;
+        }
+        
+        html, body {
+            height: 100%;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .nav-links a:hover {
+            color: #60a5fa;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100%;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(96,165,250,0.1)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .hero-content {
+            max-width: 1400px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-text h1 {
+            font-size: 3.5rem;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .hero-text .tagline {
+            font-size: 1.5rem;
+            color: #60a5fa;
+            margin-bottom: 2rem;
+        }
+        
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            margin-bottom: 2rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid #60a5fa;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(96, 165, 250, 0.1);
+        }
+        
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            opacity: 1;
+            transition: opacity 0.3s;
+        }
+        
+        .video-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .video-info {
+            text-align: center;
+            color: white;
+        }
+        
+        .video-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+        
+        .video-info p {
+            margin-bottom: 1.5rem;
+            color: #cbd5e1;
+        }
+        
+        .play-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0 auto;
+            transition: all 0.3s;
+        }
+        
+        .play-btn:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+        
+        .datacenter-illustration {
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: #0f172a;
+            margin-bottom: 1rem;
+        }
+        
+        .section-header p {
+            font-size: 1.1rem;
+            color: #64748b;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .about-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+        
+        .about-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .about-card h3 {
+            color: #3b82f6;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .about-card p {
+            color: #475569;
+            line-height: 1.8;
+        }
+        
+        /* Services Section */
+        #servicios {
+            background: #f8fafc;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(59, 130, 246, 0.2);
+        }
+        
+        .service-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .service-card h3 {
+            color: #0f172a;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .service-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+        
+        /* Infrastructure Section */
+        .infrastructure-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        
+        .infra-card {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .infra-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        }
+        
+        .infra-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        
+        .infra-card ul {
+            list-style: none;
+            position: relative;
+        }
+        
+        .infra-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .infra-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #60a5fa;
+            font-weight: bold;
+        }
+        
+        /* Organization Section */
+        #organizacion {
+            background: #f8fafc;
+        }
+        
+        .org-chart {
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .org-level {
+            margin-bottom: 2rem;
+        }
+        
+        .org-level h4 {
+            color: #3b82f6;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .org-roles {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .role-card {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 200px;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .role-card strong {
+            color: #0f172a;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .role-card span {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        /* Security Section */
+        .security-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .security-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid #3b82f6;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .security-card h3 {
+            color: #0f172a;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .security-card ul {
+            list-style: none;
+            color: #475569;
+        }
+        
+        .security-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .security-card li::before {
+            content: '🔒';
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Sustainability Section */
+        #sostenibilidad {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+        
+        #sostenibilidad .section-header h2,
+        #sostenibilidad .section-header p {
+            color: white;
+        }
+        
+        .sustainability-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .sustainability-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .sustainability-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Ethics Section */
+        .ethics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+        
+        .ethics-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .ethics-card h3 {
+            color: #dc2626;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .ethics-card h4 {
+            color: #3b82f6;
+            font-size: 1.1rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .ethics-card p {
+            color: #475569;
+            line-height: 1.8;
+        }
+        
+        /* Contact Section */
+        #contacto {
+            background: #f8fafc;
+        }
+        
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #0f172a;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+        
+        .submit-btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .form-message {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+        
+        .form-message.success {
+            background: #d1fae5;
+            color: #065f46;
+            display: block;
+        }
+        
+        .form-message.error {
+            background: #fee2e2;
+            color: #991b1b;
+            display: block;
+        }
+        
+        /* Footer */
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 3rem 2rem 1rem;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section li {
+            padding: 0.5rem 0;
+        }
+        
+        .footer-section a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: #60a5fa;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .cta-buttons {
+                justify-content: center;
+            }
+            
+            .infrastructure-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .ethics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><!-- Navigation -->
+  <nav>
+   <div class="nav-container">
+    <div class="logo">
+     <svg class="logo-icon" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="7" height="7" fill="#3b82f6" rx="1" /> <rect x="3" y="13" width="7" height="7" fill="#60a5fa" rx="1" /> <rect x="13" y="3" width="7" height="7" fill="#60a5fa" rx="1" /> <rect x="13" y="13" width="7" height="7" fill="#3b82f6" rx="1" />
+     </svg><span id="nav-center-name">DataCore Solutions</span>
+    </div>
+    <ul class="nav-links">
+     <li><a href="#inicio">Inicio</a></li>
+     <li><a href="#nosotros">Nosotros</a></li>
+     <li><a href="#servicios">Servicios</a></li>
+     <li><a href="#infraestructura">Infraestructura</a></li>
+     <li><a href="#seguridad">Seguridad</a></li>
+     <li><a href="#contacto">Contacto</a></li>
+    </ul>
+   </div>
+  </nav><!-- Hero Section -->
+  <section id="inicio" class="hero">
+   <div class="hero-content">
+    <div class="hero-text">
+     <h1 id="hero-center-name">DataCore Solutions</h1>
+     <p class="tagline" id="hero-tagline">Infraestructura Digital de Clase Mundial</p>
+     <p id="hero-location">📍 Puebla, México</p>
+     <p>Centro de datos Tier III certificado con tecnología de punta, seguridad máxima y disponibilidad del 99.982%. Soluciones empresariales para la era digital.</p>
+     <div class="cta-buttons"><a href="#servicios" class="btn btn-primary">Explorar Servicios</a> <a href="#contacto" class="btn btn-secondary">Solicitar Cotización</a>
+     </div>
+    </div>
+    <div class="hero-visual">
+     <div class="video-container">
+      <video id="datacenter-video" width="100%" height="auto" controls poster="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDYwMCA0MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzBmMTcyYTtzdG9wLW9wYWNpdHk6MSIgLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMxZTI5M2I7c3RvcC1vcGFjaXR5OjEiIC8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNiZykiLz48IS0tIFNlcnZlciBSYWNrcyAtLT48cmVjdCB4PSI1MCIgeT0iMTAwIiB3aWR0aD0iODAiIGhlaWdodD0iMjAwIiBmaWxsPSIjMWUyOTNiIiByeD0iNCIvPjxyZWN0IHg9IjE2MCIgeT0iMTAwIiB3aWR0aD0iODAiIGhlaWdodD0iMjAwIiBmaWxsPSIjMWUyOTNiIiByeD0iNCIvPjxyZWN0IHg9IjI3MCIgeT0iMTAwIiB3aWR0aD0iODAiIGhlaWdodD0iMjAwIiBmaWxsPSIjMWUyOTNiIiByeD0iNCIvPjxyZWN0IHg9IjM4MCIgeT0iMTAwIiB3aWR0aD0iODAiIGhlaWdodD0iMjAwIiBmaWxsPSIjMWUyOTNiIiByeD0iNCIvPjxyZWN0IHg9IjQ5MCIgeT0iMTAwIiB3aWR0aD0iODAiIGhlaWdodD0iMjAwIiBmaWxsPSIjMWUyOTNiIiByeD0iNCIvPjwhLS0gU2VydmVyIExpZ2h0cyAtLT48Y2lyY2xlIGN4PSI5MCIgY3k9IjEzMCIgcj0iMyIgZmlsbD0iIzEwYjk4MSIvPjxjaXJjbGUgY3g9IjkwIiBjeT0iMTUwIiByPSIzIiBmaWxsPSIjM2I4MmY2Ii8+PGNpcmNsZSBjeD0iOTAiIGN5PSIxNzAiIHI9IjMiIGZpbGw9IiMxMGI5ODEiLz48Y2lyY2xlIGN4PSI5MCIgY3k9IjE5MCIgcj0iMyIgZmlsbD0iIzNiODJmNiIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEzMCIgcj0iMyIgZmlsbD0iIzNiODJmNiIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjE1MCIgcj0iMyIgZmlsbD0iIzEwYjk4MSIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjE3MCIgcj0iMyIgZmlsbD0iIzNiODJmNiIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjE5MCIgcj0iMyIgZmlsbD0iIzEwYjk4MSIvPjxjaXJjbGUgY3g9IjMxMCIgY3k9IjEzMCIgcj0iMyIgZmlsbD0iIzEwYjk4MSIvPjxjaXJjbGUgY3g9IjMxMCIgY3k9IjE1MCIgcj0iMyIgZmlsbD0iIzNiODJmNiIvPjxjaXJjbGUgY3g9IjMxMCIgY3k9IjE3MCIgcj0iMyIgZmlsbD0iIzEwYjk4MSIvPjxjaXJjbGUgY3g9IjMxMCIgY3k9IjE5MCIgcj0iMyIgZmlsbD0iIzNiODJmNiIvPjxjaXJjbGUgY3g9IjQyMCIgY3k9IjEzMCIgcj0iMyIgZmlsbD0iIzNiODJmNiIvPjxjaXJjbGUgY3g9IjQyMCIgY3k9IjE1MCIgcj0iMyIgZmlsbD0iIzEwYjk4MSIvPjxjaXJjbGUgY3g9IjQyMCIgY3k9IjE3MCIgcj0iMyIgZmlsbD0iIzNiODJmNiIvPjxjaXJjbGUgY3g9IjQyMCIgY3k9IjE5MCIgcj0iMyIgZmlsbD0iIzEwYjk4MSIvPjxjaXJjbGUgY3g9IjUzMCIgY3k9IjEzMCIgcj0iMyIgZmlsbD0iIzEwYjk4MSIvPjxjaXJjbGUgY3g9IjUzMCIgY3k9IjE1MCIgcj0iMyIgZmlsbD0iIzNiODJmNiIvPjxjaXJjbGUgY3g9IjUzMCIgY3k9IjE3MCIgcj0iMyIgZmlsbD0iIzEwYjk4MSIvPjxjaXJjbGUgY3g9IjUzMCIgY3k9IjE5MCIgcj0iMyIgZmlsbD0iIzNiODJmNiIvPjwhLS0gUGxheSBCdXR0b24gLS0+PGNpcmNsZSBjeD0iMzAwIiBjeT0iMjAwIiByPSI0MCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjkpIi8+PHBvbHlnb24gcG9pbnRzPSIyODUsMTgwIDMyNSwyMDAgMjg1LDIyMCIgZmlsbD0iIzNiODJmNiIvPjx0ZXh0IHg9IjMwMCIgeT0iMjYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iYm9sZCI+RGF0YUNvcmUgU29sdXRpb25zPC90ZXh0Pjx0ZXh0IHg9IjMwMCIgeT0iMjgwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNjBhNWZhIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiPkNlbnRybyBkZSBEYXRvcyBUaWVyIElJSTwvdGV4dD48L3N2Zz4=" style="border-radius: 12px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);"><source src="https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4" type="video/mp4">
+       <p style="color: white; text-align: center; padding: 2rem;">Su navegador no soporta el elemento de video. <a href="https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4" target="_blank" rel="noopener noreferrer" style="color: #60a5fa;">Ver video aquí</a></p>
+      </video>
+      <div class="video-overlay" id="video-overlay">
+       <div class="video-info">
+        <h3>🎥 Tour Virtual DataCore Solutions</h3>
+        <p>Conozca nuestras instalaciones de clase mundial</p><button class="play-btn" onclick="playVideo()">
+         <svg width="24" height="24" viewbox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" />
+         </svg> Reproducir Video </button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- About Section -->
+  <section id="nosotros">
+   <div class="section-header">
+    <h2>Quiénes Somos</h2>
+    <p>Líderes en infraestructura tecnológica con más de 15 años de experiencia</p>
+   </div>
+   <div class="about-grid">
+    <div class="about-card">
+     <h3>🎯 Misión</h3>
+     <p id="mission-text">Proporcionar infraestructura tecnológica de clase mundial que impulse la transformación digital de las empresas, garantizando seguridad, disponibilidad y eficiencia operativa en cada servicio que ofrecemos.</p>
+    </div>
+    <div class="about-card">
+     <h3>👁 Visión</h3>
+     <p>Ser el centro de datos líder en América Latina, reconocido por nuestra innovación tecnológica, compromiso con la sostenibilidad y excelencia en el servicio al cliente para el año 2030.</p>
+    </div>
+    <div class="about-card">
+     <h3>💎 Valores</h3>
+     <p><strong>Seguridad:</strong> Protección integral de datos<br><strong>Innovación:</strong> Tecnología de vanguardia<br><strong>Confiabilidad:</strong> Disponibilidad 24/7/365<br><strong>Sostenibilidad:</strong> Compromiso ambiental<br><strong>Transparencia:</strong> Ética en cada operación</p>
+    </div>
+   </div>
+   <div style="margin-top: 3rem; padding: 2rem; background: #f1f5f9; border-radius: 12px;">
+    <h3 style="color: #0f172a; margin-bottom: 1rem;">📖 Nuestra Historia</h3>
+    <p style="color: #475569; line-height: 1.8;">Fundado en 2008, DataCore Solutions nació con la visión de proporcionar infraestructura tecnológica de nivel empresarial en México. Comenzamos con un modesto centro de datos de 500m² y hemos crecido hasta convertirnos en una instalación de 5,000m² con certificación Tier III. Hoy servimos a más de 300 empresas en diversos sectores, desde finanzas hasta e-commerce, respaldando su crecimiento digital con tecnología de punta y un equipo de expertos comprometidos con la excelencia.</p>
+   </div>
+  </section><!-- Services Section -->
+  <section id="servicios">
+   <div class="section-header">
+    <h2>Nuestros Servicios</h2>
+    <p>Soluciones integrales para todas sus necesidades tecnológicas</p>
+   </div>
+   <div class="services-grid">
+    <div class="service-card">
+     <svg class="service-icon" viewbox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="16" width="48" height="32" fill="#3b82f6" rx="2" /> <rect x="12" y="20" width="40" height="4" fill="#60a5fa" /> <rect x="12" y="28" width="40" height="4" fill="#60a5fa" /> <rect x="12" y="36" width="40" height="4" fill="#60a5fa" />
+     </svg>
+     <h3>Hosting Empresarial</h3>
+     <p>Servidores dedicados y compartidos con alta disponibilidad, backups automáticos y soporte 24/7.</p>
+    </div>
+    <div class="service-card">
+     <svg class="service-icon" viewbox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><ellipse cx="32" cy="32" rx="24" ry="12" fill="#3b82f6" opacity="0.3" /> <ellipse cx="32" cy="28" rx="20" ry="10" fill="#3b82f6" opacity="0.5" /> <ellipse cx="32" cy="24" rx="16" ry="8" fill="#3b82f6" />
+     </svg>
+     <h3>Cloud Computing</h3>
+     <p>Infraestructura en la nube escalable con IaaS, PaaS y SaaS. Migración y gestión completa.</p>
+    </div>
+    <div class="service-card">
+     <svg class="service-icon" viewbox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="20" fill="none" stroke="#3b82f6" stroke-width="3" /> <path d="M 32 12 L 32 22 M 32 42 L 32 52 M 12 32 L 22 32 M 42 32 L 52 32" stroke="#3b82f6" stroke-width="3" /> <circle cx="32" cy="32" r="6" fill="#3b82f6" />
+     </svg>
+     <h3>Backup y Recuperación</h3>
+     <p>Soluciones de respaldo automatizado, disaster recovery y continuidad de negocio garantizada.</p>
+    </div>
+    <div class="service-card">
+     <svg class="service-icon" viewbox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="20" width="32" height="24" fill="none" stroke="#3b82f6" stroke-width="3" rx="2" /> <rect x="28" y="44" width="8" height="8" fill="#3b82f6" rx="1" /> <circle cx="32" cy="32" r="4" fill="#3b82f6" />
+     </svg>
+     <h3>Ciberseguridad</h3>
+     <p>Firewall avanzado, detección de intrusos, análisis de vulnerabilidades y monitoreo continuo.</p>
+    </div>
+    <div class="service-card">
+     <svg class="service-icon" viewbox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="16" width="16" height="32" fill="#3b82f6" opacity="0.3" rx="2" /> <rect x="24" y="16" width="16" height="32" fill="#3b82f6" opacity="0.6" rx="2" /> <rect x="36" y="16" width="16" height="32" fill="#3b82f6" rx="2" />
+     </svg>
+     <h3>Servidores Virtuales</h3>
+     <p>VPS y máquinas virtuales con recursos dedicados, configuración personalizada y escalabilidad.</p>
+    </div>
+    <div class="service-card">
+     <svg class="service-icon" viewbox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M 32 12 L 52 24 L 52 40 L 32 52 L 12 40 L 12 24 Z" fill="none" stroke="#3b82f6" stroke-width="3" /> <circle cx="32" cy="32" r="8" fill="#3b82f6" />
+     </svg>
+     <h3>Colocation</h3>
+     <p>Espacio en rack con energía redundante, refrigeración y conectividad de alta velocidad.</p>
+    </div>
+   </div>
+  </section><!-- Infrastructure Section -->
+  <section id="infraestructura">
+   <div class="section-header">
+    <h2>Infraestructura Tecnológica</h2>
+    <p>Tecnología de punta para garantizar máxima disponibilidad y rendimiento</p>
+   </div>
+   <div class="infrastructure-grid">
+    <div class="infra-card">
+     <h3>🏢 Infraestructura Física</h3>
+     <ul>
+      <li>5,000 m² de espacio técnico</li>
+      <li>200+ racks de alta densidad</li>
+      <li>Sistema de refrigeración por pasillo frío/caliente</li>
+      <li>Piso elevado con cableado estructurado</li>
+      <li>Control de acceso biométrico multinivel</li>
+      <li>Videovigilancia 24/7 con IA</li>
+     </ul>
+    </div>
+    <div class="infra-card">
+     <h3>⚡ Sistema Eléctrico</h3>
+     <ul>
+      <li>Alimentación dual de CFE (N+N)</li>
+      <li>UPS con autonomía de 15 minutos</li>
+      <li>Generadores diésel con arranque automático</li>
+      <li>Tanque de combustible para 72 horas</li>
+      <li>PDUs inteligentes monitoreadas</li>
+      <li>PUE (Power Usage Effectiveness) de 1.4</li>
+     </ul>
+    </div>
+    <div class="infra-card">
+     <h3>🌐 Red y Conectividad</h3>
+     <ul>
+      <li>Múltiples carriers con redundancia N+1</li>
+      <li>Ancho de banda agregado de 100 Gbps</li>
+      <li>Interconexión directa con IXPs</li>
+      <li>Switches core de 400 Gbps</li>
+      <li>Latencia &lt; 2ms a principales ciudades</li>
+      <li>BGP routing con failover automático</li>
+     </ul>
+    </div>
+    <div class="infra-card">
+     <h3>☁ Virtualización y Nube</h3>
+     <ul>
+      <li>Plataforma VMware vSphere 8.0</li>
+      <li>Almacenamiento SAN all-flash de 2 PB</li>
+      <li>Orquestación con Kubernetes</li>
+      <li>OpenStack para cloud privado</li>
+      <li>Backup con Veeam y replicación</li>
+      <li>Automatización con Terraform y Ansible</li>
+     </ul>
+    </div>
+   </div>
+  </section><!-- Organization Section -->
+  <section id="organizacion">
+   <div class="section-header">
+    <h2>Organización del Centro</h2>
+    <p>Equipo altamente capacitado y estructura organizacional eficiente</p>
+   </div>
+   <div class="org-chart">
+    <div class="org-level">
+     <h4>Dirección Ejecutiva</h4>
+     <div class="org-roles">
+      <div class="role-card"><strong>Director General</strong> <span>Estrategia y liderazgo</span>
+      </div>
+     </div>
+    </div>
+    <div class="org-level">
+     <h4>Gerencias</h4>
+     <div class="org-roles">
+      <div class="role-card"><strong>Gerente de Operaciones</strong> <span>Gestión diaria del datacenter</span>
+      </div>
+      <div class="role-card"><strong>Gerente de Tecnología</strong> <span>Infraestructura y sistemas</span>
+      </div>
+      <div class="role-card"><strong>Gerente de Seguridad</strong> <span>Seguridad física y lógica</span>
+      </div>
+     </div>
+    </div>
+    <div class="org-level">
+     <h4>Equipos Técnicos</h4>
+     <div class="org-roles">
+      <div class="role-card"><strong>Ingenieros de Redes</strong> <span>Conectividad y routing</span>
+      </div>
+      <div class="role-card"><strong>Administradores de Sistemas</strong> <span>Servidores y virtualización</span>
+      </div>
+      <div class="role-card"><strong>Técnicos de Soporte</strong> <span>Atención 24/7</span>
+      </div>
+      <div class="role-card"><strong>Especialistas en Seguridad</strong> <span>Monitoreo y respuesta</span>
+      </div>
+     </div>
+    </div>
+    <div class="org-level">
+     <h4>Soporte</h4>
+     <div class="org-roles">
+      <div class="role-card"><strong>Personal de Facilities</strong> <span>Mantenimiento físico</span>
+      </div>
+      <div class="role-card"><strong>Guardias de Seguridad</strong> <span>Control de acceso</span>
+      </div>
+      <div class="role-card"><strong>Equipo Comercial</strong> <span>Ventas y atención al cliente</span>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Security Section -->
+  <section id="seguridad">
+   <div class="section-header">
+    <h2>Seguridad y Normativas</h2>
+    <p>Cumplimiento riguroso de estándares internacionales</p>
+   </div>
+   <div class="security-grid">
+    <div class="security-card">
+     <h3>Seguridad Física</h3>
+     <ul>
+      <li>Perímetro con muro de 4 metros</li>
+      <li>Control de acceso biométrico (huella + iris)</li>
+      <li>Mantraps en todas las entradas</li>
+      <li>Videovigilancia con 200+ cámaras</li>
+      <li>Guardias de seguridad 24/7</li>
+      <li>Sistema de detección de intrusos</li>
+      <li>Protección contra incendios con gas inerte</li>
+     </ul>
+    </div>
+    <div class="security-card">
+     <h3>Seguridad Lógica</h3>
+     <ul>
+      <li>Firewall de próxima generación (NGFW)</li>
+      <li>IDS/IPS con machine learning</li>
+      <li>DDoS mitigation hasta 100 Gbps</li>
+      <li>Segmentación de red con VLANs</li>
+      <li>Cifrado de datos en tránsito y reposo</li>
+      <li>Autenticación multifactor (MFA)</li>
+      <li>SIEM para análisis de eventos</li>
+     </ul>
+    </div>
+    <div class="security-card">
+     <h3>Certificaciones y Normativas</h3>
+     <ul>
+      <li>TIA-942 Tier III (Diseño y Construcción)</li>
+      <li>ISO 27001 (Seguridad de la Información)</li>
+      <li>ISO 9001 (Gestión de Calidad)</li>
+      <li>PCI DSS (Seguridad de Datos de Tarjetas)</li>
+      <li>SOC 2 Type II (Controles de Seguridad)</li>
+      <li>Uptime Institute Tier III</li>
+      <li>LFPD México (Protección de Datos)</li>
+     </ul>
+    </div>
+    <div class="security-card">
+     <h3>Protección ante Amenazas</h3>
+     <ul>
+      <li>Plan de continuidad de negocio (BCP)</li>
+      <li>Disaster recovery con RPO &lt; 1 hora</li>
+      <li>Backups incrementales cada 4 horas</li>
+      <li>Replicación geográfica de datos</li>
+      <li>Pruebas de recuperación trimestrales</li>
+      <li>Equipo de respuesta a incidentes (CSIRT)</li>
+      <li>Seguro contra ciberataques</li>
+     </ul>
+    </div>
+   </div>
+  </section><!-- Sustainability Section -->
+  <section id="sostenibilidad">
+   <div class="section-header">
+    <h2>Sostenibilidad y Eficiencia Energética</h2>
+    <p>Compromiso con el medio ambiente y la eficiencia operativa</p>
+   </div>
+   <div class="sustainability-grid">
+    <div class="sustainability-card">
+     <h3>☀ Energías Renovables</h3>
+     <p>40% de nuestra energía proviene de fuentes renovables mediante contratos PPA con parques solares. Meta: 80% para 2026.</p>
+    </div>
+    <div class="sustainability-card">
+     <h3>❄ Refrigeración Eficiente</h3>
+     <p>Sistema de free cooling que aprovecha aire exterior 60% del año. Reducción del 35% en consumo de climatización.</p>
+    </div>
+    <div class="sustainability-card">
+     <h3>♻ Gestión de Residuos</h3>
+     <p>Programa de reciclaje de equipos electrónicos con certificación R2. Reutilización del 85% de componentes.</p>
+    </div>
+    <div class="sustainability-card">
+     <h3>💧 Uso Responsable del Agua</h3>
+     <p>Sistema de enfriamiento sin agua (air-cooled). Ahorro de 2 millones de litros anuales vs. sistemas tradicionales.</p>
+    </div>
+    <div class="sustainability-card">
+     <h3>📊 Monitoreo en Tiempo Real</h3>
+     <p>DCIM (Data Center Infrastructure Management) para optimización continua. PUE objetivo: 1.3 para 2025.</p>
+    </div>
+    <div class="sustainability-card">
+     <h3>🌱 Certificación LEED</h3>
+     <p>Instalaciones con certificación LEED Gold. Diseño sustentable desde la construcción hasta la operación.</p>
+    </div>
+   </div>
+  </section><!-- Ethics Section -->
+  <section id="etica">
+   <div class="section-header">
+    <h2>Retos Éticos y Legales</h2>
+    <p>Compromiso con la ética profesional y el cumplimiento normativo</p>
+   </div>
+   <div class="ethics-grid">
+    <div class="ethics-card">
+     <h3>⚠ Dilema 1: Vigilancia vs. Privacidad</h3>
+     <p><strong>Situación:</strong> Un cliente gubernamental solicita acceso directo a los sistemas de monitoreo de red de otros clientes para "fines de seguridad nacional", ofreciendo un contrato muy lucrativo.</p>
+     <h4>Solución Ética:</h4>
+     <p><strong>Principio aplicado:</strong> Confidencialidad y respeto a la privacidad (Código de Ética ACM 1.6)</p>
+     <p><strong>Acción:</strong> Rechazamos la solicitud y explicamos que nuestro compromiso con la privacidad de TODOS los clientes es inquebrantable. Ofrecemos alternativas legales como órdenes judiciales específicas para casos individuales, manteniendo la transparencia con los clientes afectados según lo permita la ley. Implementamos políticas de "warrant canary" para informar sobre solicitudes gubernamentales.</p>
+    </div>
+    <div class="ethics-card">
+     <h3>⚠ Dilema 2: Datos Sensibles y Jurisdicción</h3>
+     <p><strong>Situación:</strong> Descubrimos que un cliente almacena datos personales de ciudadanos europeos sin cumplir GDPR. Informarle podría causar que migre a otro proveedor, perdiendo ingresos significativos.</p>
+     <h4>Solución Ética:</h4>
+     <p><strong>Principio aplicado:</strong> Cumplimiento legal y responsabilidad profesional (Código de Ética ACM 2.3)</p>
+     <p><strong>Acción:</strong> Notificamos inmediatamente al cliente sobre el incumplimiento y ofrecemos asesoría gratuita para implementar controles GDPR. Establecemos un plazo de 30 días para el cumplimiento. Si no se corrige, suspendemos el servicio y reportamos a las autoridades competentes. Implementamos auditorías preventivas para todos los clientes con datos internacionales, asegurando cumplimiento desde el inicio.</p>
+    </div>
+   </div>
+   <div style="margin-top: 3rem; padding: 2rem; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);">
+    <h3 style="color: #0f172a; margin-bottom: 1rem;">📜 Nuestro Código de Ética</h3>
+    <p style="color: #475569; line-height: 1.8; margin-bottom: 1rem;">Basado en el Código de Ética de ACM y adaptado a la industria de centros de datos:</p>
+    <ul style="color: #475569; line-height: 2; padding-left: 2rem;">
+     <li><strong>Confidencialidad absoluta:</strong> Los datos de nuestros clientes son sagrados</li>
+     <li><strong>Transparencia operativa:</strong> Comunicación clara sobre incidentes y cambios</li>
+     <li><strong>No discriminación:</strong> Servicio equitativo para todos los clientes</li>
+     <li><strong>Cumplimiento legal:</strong> Adherencia estricta a todas las normativas</li>
+     <li><strong>Responsabilidad ambiental:</strong> Minimizar nuestro impacto ecológico</li>
+     <li><strong>Mejora continua:</strong> Inversión constante en seguridad y tecnología</li>
+     <li><strong>Integridad profesional:</strong> Honestidad en todas nuestras relaciones comerciales</li>
+    </ul>
+   </div>
+  </section><!-- Contact Section -->
+  <section id="contacto">
+   <div class="section-header">
+    <h2>Contacto y Cotización</h2>
+    <p>Solicite información o una cotización personalizada</p>
+   </div>
+   <div class="contact-container">
+    <form id="contact-form">
+     <div class="form-group"><label for="nombre">Nombre Completo *</label> <input type="text" id="nombre" name="nombre" required>
+     </div>
+     <div class="form-group"><label for="empresa">Empresa</label> <input type="text" id="empresa" name="empresa">
+     </div>
+     <div class="form-group"><label for="email">Email *</label> <input type="email" id="email" name="email" required>
+     </div>
+     <div class="form-group"><label for="telefono">Teléfono</label> <input type="tel" id="telefono" name="telefono">
+     </div>
+     <div class="form-group"><label for="servicio">Servicio de Interés *</label> <select id="servicio" name="servicio" required> <option value="">Seleccione un servicio</option> <option value="hosting">Hosting Empresarial</option> <option value="cloud">Cloud Computing</option> <option value="backup">Backup y Recuperación</option> <option value="seguridad">Ciberseguridad</option> <option value="vps">Servidores Virtuales</option> <option value="colocation">Colocation</option> <option value="otro">Otro</option> </select>
+     </div>
+     <div class="form-group"><label for="mensaje">Mensaje *</label> <textarea id="mensaje" name="mensaje" required></textarea>
+     </div><button type="submit" class="submit-btn" id="submit-btn">Enviar Solicitud</button>
+     <div class="form-message" id="form-message"></div>
+    </form>
+    <div style="margin-top: 2rem; padding: 1.5rem; background: #f1f5f9; border-radius: 8px;">
+     <h3 style="color: #0f172a; margin-bottom: 1rem;">📞 Información de Contacto</h3>
+     <p style="color: #475569; margin-bottom: 0.5rem;"><strong>Email:</strong> <span id="contact-email-display">contacto@datacore.mx</span></p>
+     <p style="color: #475569; margin-bottom: 0.5rem;"><strong>Teléfono:</strong> +52 (222) 1234-5678</p>
+     <p style="color: #475569; margin-bottom: 0.5rem;"><strong>Dirección:</strong> Blvd. Atlixco 1234, Zona Angelópolis, Puebla</p>
+     <p style="color: #475569;"><strong>Horario:</strong> Lun-Vie 9:00-18:00 | Soporte 24/7</p>
+    </div>
+   </div>
+  </section><!-- Footer -->
+  <footer>
+   <div class="footer-content">
+    <div class="footer-section">
+     <h3>DataCore Solutions</h3>
+     <p>Centro de datos Tier III certificado con tecnología de punta y compromiso con la excelencia.</p>
+    </div>
+    <div class="footer-section">
+     <h3>Enlaces Rápidos</h3>
+     <ul>
+      <li><a href="#nosotros">Quiénes Somos</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#infraestructura">Infraestructura</a></li>
+      <li><a href="#seguridad">Seguridad</a></li>
+     </ul>
+    </div>
+    <div class="footer-section">
+     <h3>Certificaciones</h3>
+     <ul>
+      <li>TIA-942 Tier III</li>
+      <li>ISO 27001</li>
+      <li>ISO 9001</li>
+      <li>PCI DSS</li>
+      <li>SOC 2 Type II</li>
+     </ul>
+    </div>
+    <div class="footer-section">
+     <h3>Legal</h3>
+     <ul>
+      <li><a href="#" target="_blank" rel="noopener noreferrer">Aviso de Privacidad</a></li>
+      <li><a href="#" target="_blank" rel="noopener noreferrer">Términos y Condiciones</a></li>
+      <li><a href="#" target="_blank" rel="noopener noreferrer">SLA</a></li>
+      <li><a href="#" target="_blank" rel="noopener noreferrer">Código de Ética</a></li>
+     </ul>
+    </div>
+   </div>
+   <div class="footer-bottom">
+    <p>© 2024 DataCore Solutions. Todos los derechos reservados. | Proyecto Académico</p>
+    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Creado por: Diego, Carlos y Karen</p>
+   </div>
+  </footer>
+  <script>
+        const defaultConfig = {
+            center_name: "DataCore Solutions",
+            center_location: "Puebla, México",
+            tagline: "Infraestructura Digital de Clase Mundial",
+            mission_text: "Proporcionar infraestructura tecnológica de clase mundial que impulse la transformación digital de las empresas, garantizando seguridad, disponibilidad y eficiencia operativa en cada servicio que ofrecemos.",
+            contact_email: "contacto@datacore.mx",
+            background_color: "#f8fafc",
+            primary_color: "#3b82f6",
+            text_color: "#0f172a",
+            accent_color: "#60a5fa",
+            secondary_color: "#10b981"
+        };
+
+        async function onConfigChange(config) {
+            const centerName = config.center_name || defaultConfig.center_name;
+            const location = config.center_location || defaultConfig.center_location;
+            const tagline = config.tagline || defaultConfig.tagline;
+            const mission = config.mission_text || defaultConfig.mission_text;
+            const email = config.contact_email || defaultConfig.contact_email;
+            
+            const backgroundColor = config.background_color || defaultConfig.background_color;
+            const primaryColor = config.primary_color || defaultConfig.primary_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+            const accentColor = config.accent_color || defaultConfig.accent_color;
+            const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+
+            document.getElementById('nav-center-name').textContent = centerName;
+            document.getElementById('hero-center-name').textContent = centerName;
+            document.getElementById('hero-tagline').textContent = tagline;
+            document.getElementById('hero-location').textContent = 📍 ${location};
+            document.getElementById('mission-text').textContent = mission;
+            document.getElementById('contact-email-display').textContent = email;
+
+            document.body.style.backgroundColor = backgroundColor;
+            
+            const primaryElements = document.querySelectorAll('.btn-primary, .service-card:hover, .infra-card, .logo-icon rect:nth-child(1), .logo-icon rect:nth-child(4)');
+            primaryElements.forEach(el => {
+                if (el.tagName === 'rect') {
+                    el.setAttribute('fill', primaryColor);
+                } else {
+                    el.style.backgroundColor = primaryColor;
+                }
+            });
+
+            const accentElements = document.querySelectorAll('.hero-text .tagline, .about-card h3, .ethics-card h4, .logo-icon rect:nth-child(2), .logo-icon rect:nth-child(3)');
+            accentElements.forEach(el => {
+                if (el.tagName === 'rect') {
+                    el.setAttribute('fill', accentColor);
+                } else {
+                    el.style.color = accentColor;
+                }
+            });
+
+            const textElements = document.querySelectorAll('h1, h2, h3, .section-header h2, .about-card h3, .service-card h3');
+            textElements.forEach(el => {
+                if (!el.classList.contains('tagline')) {
+                    el.style.color = textColor;
+                }
+            });
+
+            const sustainabilitySection = document.getElementById('sostenibilidad');
+            if (sustainabilitySection) {
+                sustainabilitySection.style.background = linear-gradient(135deg, ${secondaryColor} 0%, ${secondaryColor}dd 100%);
+            }
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.background_color || defaultConfig.background_color,
+                            set: (value) => {
+                                config.background_color = value;
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.primary_color || defaultConfig.primary_color,
+                            set: (value) => {
+                                config.primary_color = value;
+                                window.elementSdk.setConfig({ primary_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.text_color || defaultConfig.text_color,
+                            set: (value) => {
+                                config.text_color = value;
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.accent_color || defaultConfig.accent_color,
+                            set: (value) => {
+                                config.accent_color = value;
+                                window.elementSdk.setConfig({ accent_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.secondary_color || defaultConfig.secondary_color,
+                            set: (value) => {
+                                config.secondary_color = value;
+                                window.elementSdk.setConfig({ secondary_color: value });
+                            }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["center_name", config.center_name || defaultConfig.center_name],
+                    ["center_location", config.center_location || defaultConfig.center_location],
+                    ["tagline", config.tagline || defaultConfig.tagline],
+                    ["mission_text", config.mission_text || defaultConfig.mission_text],
+                    ["contact_email", config.contact_email || defaultConfig.contact_email]
+                ])
+            });
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        function playVideo() {
+            const video = document.getElementById('datacenter-video');
+            const overlay = document.getElementById('video-overlay');
+            
+            overlay.classList.add('hidden');
+            video.play();
+        }
+
+        document.getElementById('datacenter-video').addEventListener('pause', function() {
+            const overlay = document.getElementById('video-overlay');
+            if (this.currentTime === 0) {
+                overlay.classList.remove('hidden');
+            }
+        });
+
+        document.getElementById('datacenter-video').addEventListener('ended', function() {
+            const overlay = document.getElementById('video-overlay');
+            overlay.classList.remove('hidden');
+        });
+
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submit-btn');
+            const formMessage = document.getElementById('form-message');
+            
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Enviando...';
+            
+            setTimeout(() => {
+                formMessage.className = 'form-message success';
+                formMessage.textContent = '✓ ¡Solicitud enviada exitosamente! Nos pondremos en contacto pronto.';
+                
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Enviar Solicitud';
+                
+                document.getElementById('contact-form').reset();
+                
+                setTimeout(() => {
+                    formMessage.style.display = 'none';
+                }, 5000);
+            }, 1500);
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99a74ccd0366ae76',t:'MTc2MjQ2MDUxNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
